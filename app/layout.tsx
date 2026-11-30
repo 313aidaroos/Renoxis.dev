@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Montserrat } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
+import { IxlHydrated } from "@/components/IxlHydrated";
 
 // Renoxis brand type (2026-10-17 logo refresh): Montserrat ExtraBold matches the RENOXIS wordmark.
 const heading = Montserrat({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-heading", display: "swap" });
@@ -39,8 +41,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${heading.variable} ${body.variable}`}>
-      <body>{children}</body>
+    // /ixl/i18n.js sets lang and dir before React hydrates (saved pick, country, browser, English).
+    <html lang="en" className={`${heading.variable} ${body.variable}`} suppressHydrationWarning>
+      <body>
+        <Script src="/ixl/i18n.js" strategy="beforeInteractive" />
+        <IxlHydrated />
+        {children}
+      </body>
     </html>
   );
 }

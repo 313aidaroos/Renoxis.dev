@@ -2146,6 +2146,7 @@ export default function CommandDesk({
             <div>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
+              <Link href="/refunds">Refunds</Link>
               <button onClick={() => go("FAQs")}>FAQs</button>
               <button onClick={() => go("Connections")}>Connections</button>
               <a href={walletHref}>Wallet</a>

@@ -130,6 +130,7 @@ export default async function SupportPage() {
           <Link href="/pricing">Pricing</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
+          <Link href="/refunds">Refunds</Link>
           <Link href="/support">Support</Link>
           <Link href="/tour">Tour with Cixy</Link>
         </div>

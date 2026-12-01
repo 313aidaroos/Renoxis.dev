@@ -28,7 +28,7 @@ export default function FeedPage() {
         </div>
         <RenoxisFeed />
       </main>
-      <footer className="welcome-footer"><span>RENOXIS <b>·</b> A Apixis Company <b>·</b> People. Properties. A brighter tomorrow.</span><div><Link href="/pricing">Pricing</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/tour">Tour with Cixy</Link><FooterSocial /></div><OtherIxisCompanies /></footer>
+      <footer className="welcome-footer"><span>RENOXIS <b>·</b> A Apixis Company <b>·</b> People. Properties. A brighter tomorrow.</span><div><Link href="/pricing">Pricing</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refunds">Refunds</Link><Link href="/tour">Tour with Cixy</Link><FooterSocial /></div><OtherIxisCompanies /></footer>
     </div>
   );
 }

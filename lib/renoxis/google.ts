@@ -1,6 +1,7 @@
 import "server-only";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { supabaseDbSchema } from "../supabase/schema.ts";
 export function googleReady() {
   return Boolean(
     process.env.GOOGLE_CLIENT_ID &&
@@ -10,12 +11,12 @@ export function googleReady() {
     process.env.APP_URL,
   );
 }
-export function admin() {
+export function admin(): SupabaseClient {
   return createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.SUPABASE_SERVICE_ROLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+    { auth: { persistSession: false, autoRefreshToken: false }, db: { schema: supabaseDbSchema() } },
+  ) as unknown as SupabaseClient;
 }
 export function encrypt(value: unknown) {
   const iv = randomBytes(12),

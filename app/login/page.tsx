@@ -162,7 +162,7 @@ function LoginContent() {
               <button type="submit" className="primary" disabled={loading}>{loading ? "Signing in…" : "Log in"}</button>
             </form>
           )}
-          <p className="auth-legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></p>
+          <p className="auth-legal"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/refunds">Refunds</Link></p>
         </>
       )}
     </AuthShell>

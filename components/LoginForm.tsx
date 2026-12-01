@@ -62,6 +62,7 @@ export function LoginForm({ next = "/dashboard" }: { next?: string }) {
       <p className="login-legal">
         <Link href="/privacy">Privacy</Link>
         <Link href="/terms">Terms</Link>
+        <Link href="/refunds">Refunds</Link>
       </p>
     </form>
   );

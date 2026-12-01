@@ -1,30 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { LegalPage } from "@/components/LegalPage";
+import { LegalIntro, LegalLaw, LegalPage } from "@/components/LegalPage";
+import { LEGAL_EMAIL, LEGAL_RECEIPTS } from "@/lib/renoxis/legal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy — Renoxis",
   description:
-    "How the Renoxis closed beta handles accounts, CRM records, documents, and Cixy.",
+    "How Renoxis, operated by Apixis Dev LLC, handles accounts, CRM records, documents, Cixy, and payments.",
 };
 
 export default function PrivacyPolicy() {
   return (
     <LegalPage title="Privacy Policy">
+      <LegalIntro />
       <p>
-        Renoxis is a closed-beta real-estate workspace from Apixis. This policy
-        describes the product as it works today. It does not describe wallet
-        checkout, card payments, MLS import, or sending email, because those
-        are not enabled.
+        This policy describes Renoxis as it works today, including sign-in,
+        workspace records, Cixy, optional Google Connect, card checkout, and
+        Ixis payments. Prices, renewal, and refunds are on the{" "}
+        <Link href="/terms">Terms of Service</Link> and{" "}
+        <Link href="/refunds">Refunds &amp; cancellation</Link>.
       </p>
 
       <h2>Account</h2>
       <p>
-        Sign-in is a magic link sent to the email address you enter. Supabase
-        stores the account and the session cookie that keeps you signed in.
-        Renoxis does not ask you to create a password. Keep access to that
-        inbox, and do not paste passwords or API keys into the workspace or
-        into chat.
+        You can sign in with Apixis ID, a magic link sent to the email address
+        you enter, or a password on a Renoxis account. Supabase stores the
+        account and the session cookie that keeps you signed in. Keep access
+        to that inbox, and do not paste passwords or API keys into the
+        workspace or into chat.
       </p>
 
       <h2>CRM records and private documents</h2>
@@ -39,9 +42,9 @@ export default function PrivacyPolicy() {
       <p>
         You can edit or delete individual records, delete uploaded files, and
         export the records the workspace returns as JSON. Signing out ends the
-        session in that browser. This beta does not include a self-serve
-        control that deletes the whole account. Ask the person who invited you
-        if the account itself should be removed.
+        session in that browser. There is no self-serve control that deletes
+        the whole account. To ask for access, a correction, or account removal,
+        email <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>.
       </p>
       <p>
         Cixy appearance choices save on this device. They are not a copy of
@@ -58,8 +61,8 @@ export default function PrivacyPolicy() {
       <p>
         When a request does run, the text you submit is sent to Anthropic. Chat
         also sends a limited snapshot of saved workspace fields so Cixy can
-        refer to them. Renoxis does not keep a server archive of the chat.
-        The conversation stays in that browser session. Cixy cannot read your
+        refer to them. Renoxis does not keep a server archive of the chat. The
+        conversation stays in that browser session. Cixy cannot read your
         inbox, fetch a listing page, or send messages from chat.
       </p>
 
@@ -74,7 +77,18 @@ export default function PrivacyPolicy() {
         feature.
       </p>
 
-      <h2>Drafts, and what is not live</h2>
+      <h2>Payments, receipts, and billing history</h2>
+      <p>{LEGAL_RECEIPTS}</p>
+      <p>
+        Seat and plan card checkout opens Stripe Checkout. Renoxis receives the
+        checkout result, the amount, and a receipt reference. It does not
+        receive card numbers. Buying Ixis leaves this site for Apixis Wallet
+        at https://wallet.apixis.dev. That link does not send your CRM records.
+        The <Link href="/refunds">Refunds &amp; cancellation</Link> page explains
+        how to cancel and how to ask for a refund.
+      </p>
+
+      <h2>Drafts, and what is not connected</h2>
       <p>
         You may save an email draft or ask Cixy to draft an offer letter. Those
         stay as drafts in your workspace or in the chat session. Renoxis does
@@ -82,13 +96,10 @@ export default function PrivacyPolicy() {
         one is added later, would have to wait for your explicit approval.
       </p>
       <p>
-        Buy Ixis leaves this site for Apixis Wallet at https://wallet.apixis.dev.
-        The link opens Wallet buy for Renoxis and returns here. It does not send
-        your records, email, or office balance. Seat and plan card checkout
-        opens Stripe Checkout. Renoxis does not receive card numbers. Licensed MLS feeds, Outlook,
-        external CRM sync, social publishing, and renovation image generation are not
-        connected. A public listing link you save is only the link you typed.
-        Commission figures are numbers you enter, not a cash balance.
+        Licensed MLS feeds, Outlook, external CRM sync, social publishing, and
+        renovation image generation are not connected. A public listing link
+        you save is only the link you typed. Commission figures are numbers you
+        enter, not a cash balance.
       </p>
 
       <h2>Fair housing</h2>
@@ -111,21 +122,30 @@ export default function PrivacyPolicy() {
           Google — Gmail and Calendar data, only if you choose to connect
           Google.
         </li>
+        <li>
+          Stripe — card checkout for the start fee and the monthly plan. Renoxis
+          does not receive card numbers.
+        </li>
+        <li>
+          Apixis Wallet — the Ixis balance, Ixis charges, and the Wallet
+          receipt history for this account.
+        </li>
       </ul>
       <p>
         Renoxis does not sell workspace data and does not share one customer’s
-        records with another Apixis company. There is no separate advertising
-        or analytics tracker in the product. The Analytics view adds up records
-        you saved.
+        records with another Apixis company for that company’s own marketing.
+        There is no separate advertising tracker in the product. The Analytics
+        view adds up records you saved.
       </p>
+
+      <LegalLaw />
 
       <h2>Contact</h2>
       <p>
-        This beta does not publish a support form or a separate privacy inbox
-        inside the product. For a privacy question or an account-removal
-        request, contact the operator who invited you. These pages stay
-        available without signing in. The <Link href="/terms">Terms of Service</Link>{" "}
-        describe how the beta may be used.
+        For a privacy question, an access or correction request, or an
+        account-removal request, email{" "}
+        <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>. These pages stay
+        available without signing in.
       </p>
     </LegalPage>
   );

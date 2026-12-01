@@ -1,13 +1,39 @@
 import Link from "next/link";
 import { FooterSocial } from "./FooterSocial";
 import type { ReactNode } from "react";
+import {
+  LEGAL_COUNSEL,
+  LEGAL_EMAIL,
+  LEGAL_ENGLISH,
+  LEGAL_LAW,
+  LEGAL_OPERATOR,
+  LEGAL_UPDATED,
+} from "@/lib/renoxis/legal";
 import "./command-desk.css";
+
+export function LegalIntro() {
+  return (
+    <>
+      <p>
+        {LEGAL_OPERATOR} Questions go to{" "}
+        <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>. {LEGAL_ENGLISH}
+      </p>
+      <p>{LEGAL_COUNSEL}</p>
+    </>
+  );
+}
+
+export function LegalLaw() {
+  return <p>{LEGAL_LAW}</p>;
+}
 
 export function LegalPage({
   title,
+  updated = LEGAL_UPDATED,
   children,
 }: {
   title: string;
+  updated?: string;
   children: ReactNode;
 }) {
   return (
@@ -23,24 +49,24 @@ export function LegalPage({
             <small>People. Properties. A brighter tomorrow.</small>
           </span>
         </Link>
-        <p>A Apixis Company</p>
+        <p>Apixis Dev LLC, Peoria, Illinois</p>
         <Link href="/">Back to workspace</Link>
       </header>
       <main id="legal-content">
-        <article className="desk-panel legal-doc">
-          <span className="eyebrow">CLOSED BETA</span>
+        <article className="desk-panel legal-doc" lang="en" translate="no">
           <h1>{title}</h1>
-          <p className="muted">Last updated September 21, 2026</p>
+          <p className="muted">Last updated {updated}</p>
           {children}
         </article>
       </main>
       <footer>
         <span>
-          RENOXIS <b>·</b> A Apixis Company
+          RENOXIS <b>·</b> Apixis Dev LLC, Peoria, Illinois
         </span>
         <div>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
+          <Link href="/refunds">Refunds</Link>
           <Link href="/">Home</Link>
           <FooterSocial />
         </div>

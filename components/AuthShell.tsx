@@ -33,6 +33,7 @@ export function AuthShell({ children, help = true }: { children: React.ReactNode
           <Link href="/pricing">Pricing</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
+          <Link href="/refunds">Refunds</Link>
           <Link href="/tour">Tour with Cixy</Link>
           <FooterSocial />
         </div>

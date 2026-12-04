@@ -36,7 +36,7 @@ export function allowlistedReturnUrl(candidate?: string | null): string {
   }
   if (url.username || url.password) return fallback;
   if (url.protocol !== "https:" || url.port) return fallback;
-  if (url.hostname !== "renoxis.dev" && url.hostname !== "renoxis.vercel.app") return fallback;
+  if (url.hostname !== "renoxis.dev" && url.hostname !== "renoxis.vercel.app" && url.hostname !== "renoxis.apixis.dev") return fallback;
   url.hash = "";
   return url.toString();
 }

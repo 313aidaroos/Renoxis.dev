@@ -53,17 +53,22 @@ export default function PrivacyPolicy() {
 
       <h2>Cixy and listing helpers</h2>
       <p>
-        Chat with Cixy and listing-copy generation use Anthropic only when this
-        deployment has an Anthropic API key configured. If it is not
-        configured, or the provider cannot complete the request, those features
-        stay unavailable and your saved records remain in Supabase.
+        Chat with Cixy and listing-copy generation send each request to one of
+        several AI providers. Ordinary requests try free providers first —
+        Cloudflare AI, Google Gemini, OpenRouter, and Groq, in that order —
+        and Anthropic answers when none of them can. If no provider is
+        configured, or none can complete the request, those features stay
+        unavailable and your saved records remain in Supabase.
       </p>
       <p>
-        When a request does run, the text you submit is sent to Anthropic. Chat
-        also sends a limited snapshot of saved workspace fields so Cixy can
-        refer to them. Renoxis does not keep a server archive of the chat. The
-        conversation stays in that browser session. Cixy cannot read your
-        inbox, fetch a listing page, or send messages from chat.
+        Some requests never go to the free providers. If your text mentions
+        wallet, payment, bank, card, or trading-account details, it is sent to
+        Anthropic only. When a request does run, the text you submit is sent
+        to the provider that answers it. Chat also sends a limited snapshot of
+        saved workspace fields so Cixy can refer to them. Renoxis does not
+        keep a server archive of the chat. The conversation stays in that
+        browser session. Cixy cannot read your inbox, fetch a listing page, or
+        send messages from chat.
       </p>
 
       <h2>Google Connect</h2>
@@ -115,8 +120,13 @@ export default function PrivacyPolicy() {
       <ul>
         <li>Supabase — accounts, sessions, CRM records, and private files.</li>
         <li>
-          Anthropic — AI requests, only when you use Cixy or listing copy and
-          the provider is configured.
+          Anthropic — AI requests that mention wallet, payment, bank, card, or
+          trading-account details, and any Cixy or listing-copy request the
+          free providers cannot answer.
+        </li>
+        <li>
+          Cloudflare AI, Google Gemini, OpenRouter, and Groq — ordinary Cixy
+          and listing-copy requests, which try these free providers first.
         </li>
         <li>
           Google — Gmail and Calendar data, only if you choose to connect

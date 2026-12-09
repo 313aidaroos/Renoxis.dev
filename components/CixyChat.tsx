@@ -79,7 +79,8 @@ export function CixyChat({
           body: content,
           save,
           // Stable per draft request: a retry of THIS request reuses it, so your Wallet is
-          // debited once. The server dedupes on (brokerage_id, ref).
+          // debited once. In an office the server dedupes on (brokerage_id, ref); solo, the
+          // Wallet dedupes on the idempotency key built from the same ref.
           ref: draftRef,
           ...(officeId ? { brokerageId: officeId } : {}),
         }),

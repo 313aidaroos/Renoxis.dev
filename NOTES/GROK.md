@@ -284,3 +284,8 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 - Env names only, no values, and no Vercel change: `CLOUDFLARE_AI_ACCOUNT_ID`, `CLOUDFLARE_AI_API_TOKEN`, optional `CLOUDFLARE_AI_MODEL`, `GEMINI_API_KEY`, optional `GEMINI_MODEL`, `OPENROUTER_API_KEY`, optional `OPENROUTER_MODEL`, `GROQ_API_KEY`, optional `GROQ_MODEL`. `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` are unchanged.
 - Who: Grok 4.7, for Awad.
 - Undo: revert this commit. Cixy text goes back to calling Anthropic only. Leave the new env names unset, or delete them. Do not change Vercel from this note.
+
+## 2026-12-09 — Grok: wallet tests expect renoxis.apixis.dev
+- What: two assertions in `tests/wallet.test.ts` now expect the default and fallback return host `renoxis.apixis.dev`. The buy-link test and the preview/localhost fallback test were still expecting `renoxis.dev`. App code was not changed. `renoxis.dev` stays an allowlisted return when that URL is passed in.
+- Why: Awad's rule is that sites use company.apixis.dev. `renoxis.apixis.dev` is the official host. Those two tests were already red on `main` after commit `1b5af55`.
+- Undo: put `renoxis.dev` back in those two hostname assertions.

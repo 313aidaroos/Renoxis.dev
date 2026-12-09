@@ -96,3 +96,7 @@ Entry format:
 ## 2026-12-09 — Grok 4.7
 - Changed: Cixy text now tries free providers before Anthropic. `lib/ai/cixy-llm.ts` walks Cloudflare Workers AI, Gemini (`gemini-2.5-flash-lite`), OpenRouter free models, Groq, then the existing Anthropic key. Missing env vars are skipped. A 429 or a billing error benches that provider for 60 seconds. A timeout does not. If every provider is benched, the call tries them anyway. `/api/chat` and `/api/listings/generate` use the chain, with `maxDuration` 60. Free models get `CIXY_FREE_SYSTEM_PROMPT` (the full chat prompt is about 23,000 characters). Anthropic still gets `CIXY_SYSTEM_PROMPT`. Wallet, bank, card, and trading-account text stays on Anthropic. Outer code fences are stripped, and `parseModelJson` rejects invalid JSON. New env names are in `.env.example` with no values. No Vercel env or settings were changed.
 - Why: The shared Anthropic account is out of credit and returns 400 "credit balance is too low". Cixy chat and listing copy should keep answering from a free provider.
+
+## 2026-12-09 — Grok 4.7
+- Changed: `tests/wallet.test.ts`. The buy-link test and the preview/localhost fallback test expect hostname `renoxis.apixis.dev`. No app code change.
+- Why: That host is the official return host. The two assertions still expected `renoxis.dev`, so CI was red.

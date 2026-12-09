@@ -17,7 +17,7 @@
 - The switch is automatic: `PROMO_END = LAUNCH_DATE + 1 calendar month` (`2027-02-01T06:00:00.000Z`), and `getMonthlyPrice(now)` picks the phase. Dates before launch still quote the launch rate. The $100/month price starts 2027-02-01.
 - Promo monthly SKU: `renoxis.agent.monthly` (exists today at 5,000 Ixis).
 - The 10,000 Ixis monthly SKU id is `renoxis.agent.monthly.10000`. Wallet Lead is publishing that id. Do not point it at `renoxis.agent.monthly`.
-- Extra Cixy jobs: email 50 Ixis, offer letter 100 Ixis, property lookup 25 Ixis. Saving a contact is free.
+- Extra Cixy jobs: email 50 Ixis, offer letter 100 Ixis, property lookup free (0 Ixis — Awad, 2026-12-09; it saves typed facts only, no data source yet). Saving a contact is free.
 - Brokerage: the office wallet pays for its agents' Cixy jobs. Apixis takes 5% of closed-deal fees (recorded as pending).
 - Enterprise (added 2026-12-09, Awad): for brokerages and their teams — "Contact sales", custom terms, no fixed price, no Ixis amount, no SKU, no Stripe price. Display tier only (`ENTERPRISE_PLAN` in `lib/renoxis/pricing.ts`); billing code does not read it.
 

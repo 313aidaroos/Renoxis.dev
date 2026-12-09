@@ -51,7 +51,7 @@ test("legal prices keep the $50 start fee, the $100 month, and the launch promo"
   assert.match(during, /100 Ixis = \$1/);
   assert.match(during, /email drafts are 50 Ixis/);
   assert.match(during, /offer letters are 100 Ixis/);
-  assert.match(during, /property lookups are 25 Ixis/);
+  assert.match(during, /property lookups are 0 Ixis/);
   assert.match(during, /keeps 5% of a closed-deal fee/);
 
   const after = legalPriceParagraph(new Date(PROMO_END.getTime()));

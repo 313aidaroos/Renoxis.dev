@@ -35,7 +35,7 @@ test("chat prompt covers wholesale contract sales and hard limits", () => {
   assert.match(prompt, /charge Ixis/i);
   assert.match(prompt, /labeled DRAFT text/i);
   assert.match(prompt, /cannot send outbound email/i);
-  assert.match(prompt, /Property lookup \*\*25 Ixis\*\*/);
+  assert.match(prompt, /Property lookup \*\*0 Ixis\*\*/);
   assert.match(prompt, /10,000 Ixis/);
   assert.match(prompt, /5,000 Ixis/);
   assert.match(prompt, /Canonical origin: https:\/\/renoxis\.dev/);

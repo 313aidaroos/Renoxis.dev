@@ -25,10 +25,15 @@ export const MONTHLY_PROMO_SKU = "renoxis.agent.monthly";
  */
 export const MONTHLY_STANDARD_SKU = "renoxis.agent.monthly.10000";
 
+/**
+ * Per-job Ixis prices. Property lookup is free (Awad, 2026-12-09): it saves
+ * the facts the agent typed and queries no property-data source, so there is
+ * nothing to charge for until a real lookup exists.
+ */
 export const JOB_IXIS = {
   email: 50,
   offerLetter: 100,
-  propertyLookup: 25,
+  propertyLookup: 0,
   trackContact: 0,
 } as const;
 

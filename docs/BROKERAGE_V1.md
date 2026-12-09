@@ -16,7 +16,7 @@ Ixis live in Apixis Wallet. A brokerage does not keep a second balance in Renoxi
 
 | Action | Cost |
 |---|---|
-| Property lookup | 25 Ixis, office Wallet |
+| Property lookup | Free (0 Ixis) |
 | Track contact | Free |
 | Email draft | 50 Ixis, office Wallet |
 | Offer-letter draft | 100 Ixis, office Wallet |

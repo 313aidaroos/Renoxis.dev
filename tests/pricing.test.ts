@@ -64,7 +64,7 @@ test("job prices, peg, and closed-deal share stay on the lock", () => {
   assert.equal(IXIS_PER_USD, 100);
   assert.equal(JOB_IXIS.email, 50);
   assert.equal(JOB_IXIS.offerLetter, 100);
-  assert.equal(JOB_IXIS.propertyLookup, 25);
+  assert.equal(JOB_IXIS.propertyLookup, 0);
   assert.equal(JOB_IXIS.trackContact, 0);
   assert.equal(CLOSED_DEAL_FEE_BPS, 500);
 });

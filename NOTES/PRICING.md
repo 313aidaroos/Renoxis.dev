@@ -19,6 +19,7 @@
 - The 10,000 Ixis monthly SKU id is `renoxis.agent.monthly.10000`. Wallet Lead is publishing that id. Do not point it at `renoxis.agent.monthly`.
 - Extra Cixy jobs: email 50 Ixis, offer letter 100 Ixis, property lookup 25 Ixis. Saving a contact is free.
 - Brokerage: the office wallet pays for its agents' Cixy jobs. Apixis takes 5% of closed-deal fees (recorded as pending).
+- Enterprise (added 2026-12-09, Awad): for brokerages and their teams — "Contact sales", custom terms, no fixed price, no Ixis amount, no SKU, no Stripe price. Display tier only (`ENTERPRISE_PLAN` in `lib/renoxis/pricing.ts`); billing code does not read it.
 
 ## Not done here
 - Do not apply `supabase/migrations/20261006120000_brokerage_office_wallet.sql` to the live database until Awad says so.

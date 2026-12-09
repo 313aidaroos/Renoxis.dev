@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { payChoiceCopy, startFeeCopy } from "@/lib/renoxis/billing";
 import {
   CARD_BILLING_COPY,
+  ENTERPRISE_PLAN,
   IXIS_PER_USD,
   JOB_IXIS,
   START_FEE,
@@ -63,11 +64,13 @@ export default async function PricingPage({
           <h2 id="price-title" className="welcome-small">What it costs</h2>
           <div><span>One-time start fee</span><strong>${START_FEE.usd} <small>· {formatIxis(START_FEE.ixis)} Ixis</small></strong></div>
           <div><span>Monthly plan</span><strong>${monthly.usd}/month <small>· {formatIxis(monthly.ixis)} Ixis</small></strong></div>
+          <div><span>{ENTERPRISE_PLAN.name} <small>· {ENTERPRISE_PLAN.audience}</small></span><strong><Link href="/support">{ENTERPRISE_PLAN.priceLabel}</Link></strong></div>
           <p>
             {startFeeCopy()} {monthly.phase === "promo"
               ? `Launch promo: $${monthly.usd}/month (${formatIxis(monthly.ixis)} Ixis) for the first month from launch, then $${later.usd}/month (${formatIxis(later.ixis)} Ixis).`
               : `The monthly plan is $${monthly.usd}/month (${formatIxis(monthly.ixis)} Ixis).`}
             {" "}The start fee and the first month are separate: ${begin.usd} / {formatIxis(begin.ixis)} Ixis to begin. The monthly plan renews automatically every month. {IXIS_PER_USD} Ixis = $1. Signing in is free and never charges you.
+            {" "}A brokerage that wants Renoxis for its whole team — owners, brokers, agents and assistants — uses the {ENTERPRISE_PLAN.name} plan: custom terms, set with you, no fixed price. <Link href="/support">{ENTERPRISE_PLAN.priceLabel}</Link>.
           </p>
         </section>
 

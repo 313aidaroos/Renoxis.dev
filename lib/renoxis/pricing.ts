@@ -123,3 +123,15 @@ export function beginCharge(now: Date = new Date()) {
 /** Shown wherever card and Ixis are both offered. */
 export const CARD_BILLING_COPY =
   "Pay by card through Stripe Checkout on the shared Apixis account. Ixis stay in Apixis Wallet and are never granted here.";
+
+/**
+ * Enterprise tier for brokerages and their teams (Awad, 2026-12-09).
+ * Custom terms per brokerage: no fixed price, no Ixis amount, no SKU,
+ * and no card checkout. Display only — nothing in billing, seat math,
+ * or price matching reads this. The pricing page shows "Contact sales".
+ */
+export const ENTERPRISE_PLAN = {
+  name: "Enterprise",
+  audience: "for brokerages and their teams",
+  priceLabel: "Contact sales",
+} as const;

@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { OTHER_IXIS_COMPANIES } from "../lib/renoxis/ixis-companies.ts";
 
 test("footer lists the other Ixis companies with https URLs, no duplicates", () => {
-  assert.equal(OTHER_IXIS_COMPANIES.length, 15);
+  assert.equal(OTHER_IXIS_COMPANIES.length, 12);
   const urls = OTHER_IXIS_COMPANIES.map((company) => company.url);
   assert.equal(new Set(urls).size, urls.length);
   for (const company of OTHER_IXIS_COMPANIES) {

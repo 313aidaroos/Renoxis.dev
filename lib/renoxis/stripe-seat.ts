@@ -42,3 +42,21 @@ export function revokeIso(current: string | null, at: Date) {
   if (!Number.isFinite(existing) || existing > at.getTime()) return stamp;
   return current;
 }
+
+/** Days a card seat survives a first failed payment (Awad's policy, 2026-12-09). */
+export const SEAT_GRACE_DAYS = 7;
+
+/**
+ * Start the failed-payment grace window: a seat whose paid period has run
+ * out gets its end moved to `at + SEAT_GRACE_DAYS`. A seat still inside its
+ * paid period — or already inside a grace window — keeps its current end,
+ * so repeated failure events (Stripe retries) never push the deadline out.
+ * A seat with no paid period has nothing to grace and is returned unchanged.
+ */
+export function graceIso(current: string | null, at: Date) {
+  if (!current) return current;
+  const existing = Date.parse(current);
+  if (!Number.isFinite(existing) || existing > at.getTime()) return current;
+  const graceEnd = new Date(at.getTime() + SEAT_GRACE_DAYS * 24 * 60 * 60 * 1000);
+  return laterIso(current, graceEnd.toISOString());
+}

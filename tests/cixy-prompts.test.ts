@@ -38,7 +38,8 @@ test("chat prompt covers wholesale contract sales and hard limits", () => {
   assert.match(prompt, /Property lookup \*\*25 Ixis\*\*/);
   assert.match(prompt, /10,000 Ixis/);
   assert.match(prompt, /5,000 Ixis/);
-  assert.match(prompt, /renoxis\.dev/);
+  assert.match(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
+  assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.dev/);
   assert.match(prompt, /Log in with Apixis ID" first/i);
   assert.match(prompt, /1,000 Ixis on Apixis\.dev/);
   assert.match(prompt, /neutral professional greeting/i);
@@ -138,6 +139,22 @@ test("free models get the same persona and prices in a shorter prompt", () => {
   assert.match(prompt, /Refuse steering/);
   assert.doesNotMatch(prompt, /muslim|halal|shariah|riba|gharar|insha|alhamdulillah|salaam|salam|prayer/i);
   assert.doesNotMatch(prompt, /coming soon/i);
+});
+
+test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-status rule, and the renoxis.apixis.dev origin", () => {
+  for (const prompt of [CIXY_SYSTEM_PROMPT, CIXY_FREE_SYSTEM_PROMPT]) {
+    assert.match(prompt, /LANDLORDS AND SECTION 8 \/ HCV/);
+    assert.match(prompt, /Do not decide tenant eligibility and do not invent a payment standard/);
+    assert.match(prompt, /which PHA administers vouchers there/);
+    assert.match(prompt, /which inspection protocol they use now \(do not assume HQS or NSPIRE\)/);
+    assert.match(prompt, /Source-of-income protection for voucher holders is local/);
+    assert.match(prompt, /HUD mixed-status families rule/i);
+    assert.match(prompt, /scheduled for Dec 14, 2026, challenges are pending, and check with the local PHA/);
+    assert.match(prompt, /Never say (the rule|it) is blocked, in force, or upheld/);
+    assert.match(prompt, /Never make a household eligibility call/);
+    assert.match(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
+    assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.dev\b/);
+  }
 });
 
 test("Cixy bills brokerage jobs to the office Wallet", () => {

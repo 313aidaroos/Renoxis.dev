@@ -100,3 +100,7 @@ Entry format:
 ## 2026-12-09 — Grok 4.7
 - Changed: `tests/wallet.test.ts`. The buy-link test and the preview/localhost fallback test expect hostname `renoxis.apixis.dev`. No app code change.
 - Why: That host is the official return host. The two assertions still expected `renoxis.dev`, so CI was red.
+
+## 2026-12-09 — Grok Bot (Renoxis Lead)
+- Changed: `lib/renoxis/cixy-prompts.ts`. Added a compact "LANDLORDS AND SECTION 8 / HCV" block and the HUD mixed-status families rule to the shortened free-provider prompt `CIXY_FREE_SYSTEM_PROMPT`. Added the same mixed-status rule to the full `CIXY_SYSTEM_PROMPT`. Changed "Canonical origin" in both prompts to https://renoxis.apixis.dev. Updated one origin assertion and added one test in `tests/cixy-prompts.test.ts`.
+- Why: shared Cixy brief 2026-12-09 and `packs/renoxis-wholesale-re.md` (2026-12-08/09). Most live Cixy answers now come from free providers that get the shortened prompt, and that prompt had no Section 8 / HCV landlord guidance. The official host is renoxis.apixis.dev. The mixed-status rule: scheduled for Dec 14, 2026, challenges pending, check with the local PHA. Never say blocked, in force, or upheld, and never make a household eligibility call. Not merged. Awad approves the merge.

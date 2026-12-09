@@ -122,6 +122,31 @@ export async function chargeOfficeJob<T>(input: {
   return { ...charge, billedToOffice: true };
 }
 
+/**
+ * Bill a Cixy job to the person's own Apixis Wallet. This is the solo path
+ * (Awad, 2026-12-09): no brokerage was chosen, so there is no office Wallet
+ * to charge and no office spend log to write. It runs the same Wallet path
+ * as an office job (chargeFromWallet, with its entitlement and
+ * already-captured rules) — just with no payer override, so the person who
+ * clicked pays from their own Wallet at the same per-job price.
+ */
+export async function chargePersonalJob<T>(input: {
+  actor: User;
+  sku: IxisSku;
+  ref: string;
+  provision: () => Promise<T>;
+  unprovision?: (result: T) => Promise<void>;
+}): Promise<WalletCharge<T> & { billedToOffice: false }> {
+  const charge = await chargeFromWallet(
+    input.actor,
+    input.sku,
+    input.ref,
+    input.provision,
+    input.unprovision,
+  );
+  return { ...charge, billedToOffice: false };
+}
+
 export function catalogCost(sku: IxisSku) {
   return IXIS_SKU[sku];
 }

@@ -9,6 +9,7 @@ const USER = "11111111-1111-4111-8111-111111111111";
 const SECRET = "whsec_test_secret";
 const NOW = new Date("2026-10-19T12:00:00.000Z");
 const PERIOD_END = 1893456000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 const stripe = new Stripe("sk_test_renoxis_webhook", { apiVersion: "2026-09-30.endive" });
 
 function memoryStore() {
@@ -177,7 +178,7 @@ test("webhook is idempotent on the Stripe event id", async () => {
   assert.equal(memory.seats.get(USER)?.activatedAt, NOW.toISOString());
 });
 
-test("webhook revokes the monthly seat on cancel and on a failed invoice", async () => {
+test("webhook revokes the monthly seat on cancel and graces a failed invoice", async () => {
   const memory = memoryStore();
   const base = deps(memory.store);
   await handleStripeWebhook(
@@ -226,9 +227,10 @@ test("webhook revokes the monthly seat on cancel and on a failed invoice", async
     false,
   );
 
+  // A failed invoice no longer revokes: it starts the 7-day grace window.
   await memory.store.writeSeat({
     ...closed!,
-    seatPeriodEnd: new Date(PERIOD_END * 1000).toISOString(),
+    seatPeriodEnd: NOW.toISOString(),
   });
   const failed = await handleStripeWebhook(
     signed(
@@ -240,7 +242,137 @@ test("webhook revokes the monthly seat on cancel and on a failed invoice", async
     ),
     base,
   );
-  assert.equal(failed.body.revoked, true);
-  assert.equal(memory.seats.get(USER)?.seatPeriodEnd, NOW.toISOString());
-  assert.equal(memory.seats.get(USER)?.activatedAt, null);
+  assert.equal(failed.body.grace, true);
+  assert.equal(failed.body.revoked, undefined);
+  const graced = memory.seats.get(USER);
+  assert.equal(graced?.seatPeriodEnd, new Date(NOW.getTime() + 7 * DAY_MS).toISOString());
+  assert.equal(graced?.activatedAt, null);
+  assert.equal(
+    isSeatCurrent(
+      { activatedAt: "2026-01-01T00:00:00.000Z", seatPeriodEnd: graced?.seatPeriodEnd ?? null, source: "card" },
+      NOW.getTime(),
+    ),
+    true,
+  );
+});
+
+function paidSeat(store: StripeSeatStore, seatPeriodEnd: string) {
+  return store.writeSeat({
+    userId: USER,
+    activatedAt: "2026-09-19T12:00:00.000Z",
+    seatPeriodEnd,
+    source: "card",
+    lastReceiptId: "in_prev",
+    stripeCustomerId: "cus_9",
+    stripeSubscriptionId: "sub_9",
+  });
+}
+
+function failedInvoice(id: string) {
+  return envelope(id, "invoice.payment_failed", {
+    id: `in_${id}`,
+    metadata: { product: "renoxis", user_id: USER },
+    parent: { subscription_details: { subscription: "sub_9", metadata: { product: "renoxis", user_id: USER } } },
+  });
+}
+
+function subscriptionEvent(id: string, status: string, periodEndUnix: number) {
+  return envelope(id, "customer.subscription.updated", {
+    id: "sub_9",
+    object: "subscription",
+    status,
+    customer: "cus_9",
+    metadata: { product: "renoxis", user_id: USER },
+    items: { data: [{ current_period_end: periodEndUnix }] },
+  });
+}
+
+test("past_due starts the 7-day grace window instead of revoking", async () => {
+  const memory = memoryStore();
+  const base = deps(memory.store);
+  await paidSeat(memory.store, NOW.toISOString());
+  const result = await handleStripeWebhook(
+    signed(subscriptionEvent("evt_pastdue", "past_due", PERIOD_END)),
+    base,
+  );
+  assert.equal(result.body.grace, true);
+  assert.equal(result.body.revoked, undefined);
+  const seat = memory.seats.get(USER);
+  assert.equal(seat?.seatPeriodEnd, new Date(NOW.getTime() + 7 * DAY_MS).toISOString());
+  assert.equal(
+    isSeatCurrent(
+      { activatedAt: seat?.activatedAt ?? null, seatPeriodEnd: seat?.seatPeriodEnd ?? null, source: "card" },
+      NOW.getTime() + 6 * DAY_MS,
+    ),
+    true,
+  );
+});
+
+test("grace holds inside 7 days, retries do not extend it, and unpaid after the window leaves the seat lapsed", async () => {
+  const memory = memoryStore();
+  const base = deps(memory.store);
+  await paidSeat(memory.store, NOW.toISOString());
+  const graceEnd = new Date(NOW.getTime() + 7 * DAY_MS).toISOString();
+
+  const failed = await handleStripeWebhook(signed(failedInvoice("evt_g1")), base);
+  assert.equal(failed.body.grace, true);
+  assert.equal(memory.seats.get(USER)?.seatPeriodEnd, graceEnd);
+  const held = memory.seats.get(USER);
+  assert.equal(
+    isSeatCurrent(
+      { activatedAt: held?.activatedAt ?? null, seatPeriodEnd: held?.seatPeriodEnd ?? null, source: "card" },
+      NOW.getTime() + 3 * DAY_MS,
+    ),
+    true,
+  );
+  assert.equal(
+    isSeatCurrent(
+      { activatedAt: held?.activatedAt ?? null, seatPeriodEnd: held?.seatPeriodEnd ?? null, source: "card" },
+      NOW.getTime() + 8 * DAY_MS,
+    ),
+    false,
+  );
+
+  // A retry failing inside the window must not push the deadline out.
+  const retry = await handleStripeWebhook(signed(failedInvoice("evt_g2")), {
+    ...base,
+    now: new Date(NOW.getTime() + 3 * DAY_MS),
+  });
+  assert.equal(retry.body.grace, true);
+  assert.equal(memory.seats.get(USER)?.seatPeriodEnd, graceEnd);
+
+  // Stripe reports the subscription unpaid after the window: no revival,
+  // and the lapsed end is not moved forward.
+  const unpaid = await handleStripeWebhook(
+    signed(subscriptionEvent("evt_g3", "unpaid", PERIOD_END)),
+    { ...base, now: new Date(NOW.getTime() + 8 * DAY_MS) },
+  );
+  assert.equal(unpaid.body.revoked, true);
+  assert.equal(memory.seats.get(USER)?.seatPeriodEnd, graceEnd);
+});
+
+test("payment recovered inside the grace window continues the seat with no gap", async () => {
+  const memory = memoryStore();
+  const base = deps(memory.store);
+  await paidSeat(memory.store, NOW.toISOString());
+  const failed = await handleStripeWebhook(signed(failedInvoice("evt_r1")), base);
+  assert.equal(failed.body.grace, true);
+  assert.equal(memory.seats.get(USER)?.seatPeriodEnd, new Date(NOW.getTime() + 7 * DAY_MS).toISOString());
+
+  const newPeriodEndUnix = Math.floor((NOW.getTime() + 30 * DAY_MS) / 1000);
+  const recovered = await handleStripeWebhook(
+    signed(subscriptionEvent("evt_r2", "active", newPeriodEndUnix)),
+    { ...base, now: new Date(NOW.getTime() + 2 * DAY_MS) },
+  );
+  assert.equal(recovered.body.granted, "monthly");
+  const seat = memory.seats.get(USER);
+  assert.equal(seat?.seatPeriodEnd, new Date(newPeriodEndUnix * 1000).toISOString());
+  // Still current after the old grace deadline would have passed.
+  assert.equal(
+    isSeatCurrent(
+      { activatedAt: seat?.activatedAt ?? null, seatPeriodEnd: seat?.seatPeriodEnd ?? null, source: "card" },
+      NOW.getTime() + 10 * DAY_MS,
+    ),
+    true,
+  );
 });

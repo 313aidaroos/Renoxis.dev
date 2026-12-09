@@ -110,6 +110,16 @@ export default async function SupportPage() {
                 you need help with a charge.
               </dd>
 
+              <dt>What if my card payment fails?</dt>
+              <dd>
+                Your seat does not end right away. A failed monthly card
+                payment starts a 7-day grace period: your workspace stays
+                active while the payment is retried, and if the payment goes
+                through within those 7 days your plan continues with no gap.
+                If it is still unpaid after 7 days, the seat ends until you
+                renew.
+              </dd>
+
               <dt>Is my data secure?</dt>
               <dd>
                 Yes. All contact, property, and deal data is stored with

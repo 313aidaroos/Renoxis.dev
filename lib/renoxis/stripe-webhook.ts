@@ -3,10 +3,12 @@
  * Verifies the signature, then grants or revokes renoxis_entitlements.
  * Idempotent on the Stripe event id. Ignores events that are not product=renoxis
  * (the live Apixis.dev account is shared). Does not grant Ixis.
+ * A failed card payment does not revoke: it starts a 7-day grace window
+ * (see graceIso in stripe-seat.ts). Cancellation still revokes immediately.
  */
 
 import { addOneUtcMonth } from "./pricing.ts";
-import { laterIso, revokeIso, type SeatGrant, type StripeSeatStore } from "./stripe-seat.ts";
+import { graceIso, laterIso, revokeIso, type SeatGrant, type StripeSeatStore } from "./stripe-seat.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PRODUCT = "renoxis";
@@ -175,6 +177,22 @@ async function revokeSeat(store: StripeSeatStore, userId: string, at: Date) {
   });
 }
 
+/**
+ * Hold the seat through the failed-payment grace window. No write when the
+ * seat has no paid period or its end is already at/past the grace deadline,
+ * so Stripe retries inside the window never extend it.
+ */
+async function graceSeat(store: StripeSeatStore, userId: string, at: Date) {
+  const existing = await store.readSeat(userId);
+  if (!existing?.seatPeriodEnd) return;
+  const next = graceIso(existing.seatPeriodEnd, at);
+  if (next === existing.seatPeriodEnd) return;
+  await remember(store, existing, {
+    ...existing,
+    seatPeriodEnd: next,
+  });
+}
+
 async function resolveUser(
   store: StripeSeatStore,
   metas: Record<string, string>[],
@@ -277,7 +295,27 @@ async function applySubscription(event: StripeEventLike, deps: WebhookDeps, now:
   if (!userId) throw new Error("Missing seat owner");
   const status = stringOf(subscription.status) || "";
   const customerId = idOf(subscription.customer);
-  if (event.type === "customer.subscription.deleted" || status === "canceled" || status === "unpaid" || status === "incomplete_expired" || status === "past_due" || status === "paused") {
+  if (event.type === "customer.subscription.deleted" || status === "canceled" || status === "incomplete_expired") {
+    await revokeSeat(deps.store, userId, now);
+    return { revoked: true };
+  }
+  if (status === "past_due") {
+    // A failed renewal starts the 7-day grace window instead of revoking.
+    // If the retry succeeds the subscription returns to active and re-grants.
+    await graceSeat(deps.store, userId, now);
+    return { grace: true };
+  }
+  if (status === "unpaid") {
+    // Stripe has given up retrying. A grace window that is still running
+    // keeps the seat until it lapses (the period-end check ends access);
+    // with no window running, the seat ends now.
+    const existing = await deps.store.readSeat(userId);
+    const end = existing?.seatPeriodEnd ? Date.parse(existing.seatPeriodEnd) : NaN;
+    if (Number.isFinite(end) && end > now.getTime()) return { grace: true };
+    await revokeSeat(deps.store, userId, now);
+    return { revoked: true };
+  }
+  if (status === "paused") {
     await revokeSeat(deps.store, userId, now);
     return { revoked: true };
   }
@@ -297,6 +335,10 @@ async function applyPaymentFailed(event: StripeEventLike, deps: WebhookDeps, now
   if (productOf(metas) !== PRODUCT) return { ignored: true };
   const userId = await resolveUser(deps.store, metas, null, subscriptionId);
   if (!userId) throw new Error("Missing seat owner");
-  await revokeSeat(deps.store, userId, now);
-  return { revoked: true };
+  // A failed invoice starts the 7-day grace window; it does not revoke.
+  // Retries inside the window do not extend it (see graceIso).
+  const existing = await deps.store.readSeat(userId);
+  if (!existing?.seatPeriodEnd) return { ignored: true };
+  await graceSeat(deps.store, userId, now);
+  return { grace: true };
 }

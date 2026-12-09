@@ -1,12 +1,19 @@
+import {
+  cixyComplete,
+  cixyLlmConfigured,
+  cixyTranscriptIsSensitive,
+  stripCodeFences,
+} from "@/lib/ai/cixy-llm";
 import { aiError } from "@/lib/renoxis/ai-error";
 import {
   buildListingUserPrompt,
   LISTING_SYSTEM_PROMPT,
 } from "@/lib/renoxis/cixy-prompts";
-import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { hasServerEntitlement } from "@/lib/renoxis/entitlements";
+
+export const maxDuration = 60;
 
 interface ListingRequest {
   address: string;
@@ -46,10 +53,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Enter a valid address and price; text fields must be under 10,000 characters.' }, { status: 400 });
     }
 
-    if (!process.env.ANTHROPIC_API_KEY) {
+    if (!cixyLlmConfigured()) {
       return NextResponse.json(
-        { error: "ANTHROPIC_API_KEY not configured" },
-        { status: 503 }
+        { error: "Cixy’s AI providers are not configured" },
+        { status: 503 },
       );
     }
 
@@ -62,31 +69,25 @@ export async function POST(request: Request) {
     if (limitError) return NextResponse.json({error:'AI request limits are unavailable. Please retry later.'},{status:503});
     if (!allowed) return NextResponse.json({error:'AI limit reached (10 per minute / 100 per day). Please try again later.'},{status:429});
 
-    const anthropic = new Anthropic({
-      apiKey: process.env.ANTHROPIC_API_KEY,
-    });
-
     const prompt = buildListingUserPrompt(data);
+    const sensitive = cixyTranscriptIsSensitive([{ content: prompt }]);
 
-    const response = await anthropic.messages.create({
-      model: process.env.ANTHROPIC_MODEL || "claude-sonnet-4-6",
-      max_tokens: 1024,
-      thinking: { type: "disabled" },
+    const response = await cixyComplete({
       system: LISTING_SYSTEM_PROMPT,
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
+      messages: [{ role: "user", content: prompt }],
+      maxTokens: 1024,
+      sensitive,
     });
 
-    const listingCopy = response.content.find(block => block.type === "text");
-    if (!listingCopy || listingCopy.type !== "text") {
-      throw new Error("Unexpected response type");
+    const listing = stripCodeFences(response.text).trim();
+    if (!listing) {
+      return NextResponse.json(
+        { error: "Cixy returned an empty listing. Please try again." },
+        { status: 502 },
+      );
     }
 
-    return NextResponse.json({ listing: listingCopy.text });
+    return NextResponse.json({ listing });
   } catch (error) {
     return aiError(error);
   }

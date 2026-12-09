@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   buildListingUserPrompt,
+  CIXY_FREE_SYSTEM_PROMPT,
   CIXY_SYSTEM_PROMPT,
   LISTING_SYSTEM_PROMPT,
 } from "../lib/renoxis/cixy-prompts.ts";
@@ -116,6 +117,27 @@ test("Cixy quotes the launch price schedule, EHV window, wholesale dates, and th
   assert.match(prompt, /no liability claim/i);
   assert.match(prompt, /local attorney/);
   assert.doesNotMatch(prompt, /Wells Fargo is liable/i);
+});
+
+test("free models get the same persona and prices in a shorter prompt", () => {
+  const prompt = CIXY_FREE_SYSTEM_PROMPT;
+  assert.ok(prompt.length < 6_000);
+  assert.ok(prompt.length < CIXY_SYSTEM_PROMPT.length / 3);
+  assert.match(prompt, /You are Cixy/);
+  assert.match(prompt, /draws on Arab culture/);
+  assert.match(prompt, /Fact/);
+  assert.match(prompt, /Assumption/);
+  assert.match(prompt, /Estimate/);
+  assert.match(prompt, /Verify/);
+  assert.match(prompt, /\$50 \(5,000 Ixis\)/);
+  assert.match(prompt, /\$100\/month \(10,000 Ixis\) from 2027-02-01/);
+  assert.match(prompt, /It closed 2026-10-15 11:59:59 PM ET/);
+  assert.match(prompt, /Iowa Code §543B\.6A/);
+  assert.match(prompt, /office Wallet/);
+  assert.match(prompt, /not the agent/);
+  assert.match(prompt, /Refuse steering/);
+  assert.doesNotMatch(prompt, /muslim|halal|shariah|riba|gharar|insha|alhamdulillah|salaam|salam|prayer/i);
+  assert.doesNotMatch(prompt, /coming soon/i);
 });
 
 test("Cixy bills brokerage jobs to the office Wallet", () => {

@@ -293,3 +293,10 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 ## 2026-12-09 — Bosco: free-AI env added in Vercel, PR merged
 - Added env names only (no values here): GEMINI_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_AI_API_TOKEN, CLOUDFLARE_AI_ACCOUNT_ID, on Vercel project renoxis, Production and Preview, as sensitive. The Cixy free-AI PR was then squash-merged on Awad's go (2026-12-09).
 - Undo: revert the merge commit and delete those 4 env vars from the Vercel project.
+
+## 2026-12-09 — Grok: shared Cixy brief 2026-12-09 (Section 8 / HCV in free prompt, mixed-status rule, canonical origin)
+- What: `lib/renoxis/cixy-prompts.ts`. The shortened free-provider prompt `CIXY_FREE_SYSTEM_PROMPT` now has a compact copy of the full prompt's "LANDLORDS AND SECTION 8 / HCV" block (find and confirm the local PHA; do not decide tenant eligibility or invent a payment standard; ask the PHA which inspection protocol it uses, HQS or NSPIRE; the PHA decides rent reasonableness and the tenant's share; source-of-income protection is local; no steering; deposits/notices/termination are local; no self-help lockouts or utility shutoffs). It went right before "EMERGENCY HOUSING VOUCHERS". Both `CIXY_SYSTEM_PROMPT` and `CIXY_FREE_SYSTEM_PROMPT` now carry the HUD mixed-status families rule from the shared pack (2026-12-08/09): the effective date is scheduled for Dec 14, 2026, challenges are pending, and check with the local PHA. Never say the rule is blocked, in force, or upheld. Never make a household eligibility call. "Canonical origin" in both prompts changed from https://renoxis.dev to https://renoxis.apixis.dev.
+- Tests: in `tests/cixy-prompts.test.ts`, one assertion that expected `renoxis.dev` now expects the `renoxis.apixis.dev` origin. One new test checks both prompts for the Section 8 block, the mixed-status rule, and the new origin. Free prompt length is 5,867 characters, under the test limit of 6,000.
+- Not done: no UI, env, Vercel, or database change. No merge. Awad approves the merge.
+- Who: Grok Bot (Renoxis Lead), for Awad.
+- Undo: revert this commit.

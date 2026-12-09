@@ -51,7 +51,7 @@ test("the root layout loads the translator before hydration and marks hydration"
 test("/api/locale maps the Vercel country header to a language", async () => {
   const { GET } = await import("../app/api/locale/route.ts");
   const body = async (country: string | null) =>
-    (await GET(new Request("https://renoxis.apixis.dev/api/locale", { headers: country ? { "x-vercel-ip-country": country } : {} }))).json();
+    (await GET(new Request("https://renoxis.dev/api/locale", { headers: country ? { "x-vercel-ip-country": country } : {} }))).json();
   assert.deepEqual(await body("sa"), { country: "SA", countryLocale: "ar" });
   assert.deepEqual(await body("US"), { country: "US", countryLocale: null });
   assert.deepEqual(await body(null), { country: null, countryLocale: null });

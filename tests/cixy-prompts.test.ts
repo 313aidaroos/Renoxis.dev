@@ -38,8 +38,8 @@ test("chat prompt covers wholesale contract sales and hard limits", () => {
   assert.match(prompt, /Property lookup \*\*25 Ixis\*\*/);
   assert.match(prompt, /10,000 Ixis/);
   assert.match(prompt, /5,000 Ixis/);
-  assert.match(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
-  assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.dev/);
+  assert.match(prompt, /Canonical origin: https:\/\/renoxis\.dev/);
+  assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
   assert.match(prompt, /Log in with Apixis ID" first/i);
   assert.match(prompt, /1,000 Ixis on Apixis\.dev/);
   assert.match(prompt, /neutral professional greeting/i);
@@ -141,7 +141,7 @@ test("free models get the same persona and prices in a shorter prompt", () => {
   assert.doesNotMatch(prompt, /coming soon/i);
 });
 
-test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-status rule, and the renoxis.apixis.dev origin", () => {
+test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-status rule, and the renoxis.dev origin", () => {
   for (const prompt of [CIXY_SYSTEM_PROMPT, CIXY_FREE_SYSTEM_PROMPT]) {
     assert.match(prompt, /LANDLORDS AND SECTION 8 \/ HCV/);
     assert.match(prompt, /Do not decide tenant eligibility and do not invent a payment standard/);
@@ -152,8 +152,8 @@ test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-stat
     assert.match(prompt, /scheduled for Dec 14, 2026, challenges are pending, and check with the local PHA/);
     assert.match(prompt, /Never say (the rule|it) is blocked, in force, or upheld/);
     assert.match(prompt, /Never make a household eligibility call/);
-    assert.match(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
-    assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.dev\b/);
+    assert.match(prompt, /Canonical origin: https:\/\/renoxis\.dev/);
+    assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
   }
 });
 

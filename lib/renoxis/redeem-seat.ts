@@ -7,7 +7,7 @@ import { seatBuyReturnUrl } from "./pricing";
 import { walletBuyUrl } from "./wallet-link";
 import { purchaseSeat, type SeatIntent, type SeatStore } from "./seat-purchase";
 
-const APP_URL = process.env.APP_URL || "https://renoxis.apixis.dev";
+const APP_URL = process.env.APP_URL || "https://renoxis.dev";
 const ATTEMPT_ID = /^[A-Za-z0-9_-]{8,40}$/;
 const problems: Record<string, string> = {
   PENDING: "Another seat payment is pending. Retry the original attempt before starting a new one.",

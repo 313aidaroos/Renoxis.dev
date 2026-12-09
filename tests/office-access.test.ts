@@ -141,10 +141,17 @@ test("Cixy jobs inside a brokerage bill the office Wallet, not the agent", () =>
   if (blocked.kind === "blocked") assert.doesNotMatch(blocked.reason, /agent@harbor.test/);
   assert.equal(IXIS_SKU.email_draft, 50);
   assert.equal(IXIS_SKU.offer_letter, 100);
-  assert.equal(IXIS_SKU.property_lookup, 25);
-  const short = quoteDebit(10, "property_lookup");
+  assert.equal(IXIS_SKU.property_lookup, 0);
+  assert.deepEqual(quoteDebit(0, "property_lookup"), {
+    ok: true,
+    sku: "property_lookup",
+    cost: 0,
+    balance: 0,
+    next: 0,
+  });
+  const short = quoteDebit(10, "email_draft");
   assert.equal(short.ok, false);
-  if (!short.ok) assert.equal(short.shortfall, 15);
+  if (!short.ok) assert.equal(short.shortfall, 40);
 });
 
 test("paid brokerage routes bill the office and keep offices apart", () => {

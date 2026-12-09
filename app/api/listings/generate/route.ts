@@ -62,7 +62,7 @@ export async function POST(request: Request) {
 
     // No Wallet redeem on this route. An old note said to reserve the signup grant.
     // That grant is not a Renoxis job price. Locked jobs are email 50, offer letter
-    // 100, and property lookup 25 (lib/renoxis/pricing.ts). There is no listing-copy
+    // 100, and property lookup 0 — free (lib/renoxis/pricing.ts). There is no listing-copy
     // SKU. Do not invent one or charge locally.
 
     const { data: allowed, error: limitError } = await supabase.rpc('renoxis_take_ai_slot');

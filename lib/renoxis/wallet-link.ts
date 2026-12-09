@@ -1,9 +1,9 @@
 /** Public wallet entry constants. No server env — safe for client components. */
 
 export const APIXIS_WALLET_HOME = "https://wallet.apixis.dev";
-export const RENOXIS_APP_ORIGIN = "https://renoxis.apixis.dev";
+export const RENOXIS_APP_ORIGIN = "https://renoxis.dev";
 
-/** Cixy Studio on the production host Wallet allowlists exactly. */
+/** Cixy Studio on the canonical production host (renoxis.dev). */
 export function studioReturnUrl(): string {
   const url = new URL(RENOXIS_APP_ORIGIN);
   url.searchParams.set("board", "Cixy Studio");

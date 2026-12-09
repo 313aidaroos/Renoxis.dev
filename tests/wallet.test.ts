@@ -25,7 +25,7 @@ test("buy link is /buy with product=renoxis and a studio return", () => {
   assert.equal(url.searchParams.get("product"), "renoxis");
   assert.equal(url.searchParams.get("origin"), null);
   assert.equal(back.origin, RENOXIS_APP_ORIGIN);
-  assert.equal(back.hostname, "renoxis.apixis.dev");
+  assert.equal(back.hostname, "renoxis.dev");
   assert.equal(back.protocol, "https:");
   assert.equal(back.searchParams.get("board"), "Cixy Studio");
   assert.equal(FALLBACK_WALLET_HREF, href);
@@ -62,9 +62,20 @@ test("preview, localhost, and other hosts fall back to Cixy Studio", () => {
     const { url, back } = returnTarget(walletEntryUrl(bad));
     assert.equal(url.pathname, "/buy");
     assert.equal(url.searchParams.get("product"), "renoxis");
-    assert.equal(back.hostname, "renoxis.apixis.dev");
+    assert.equal(back.hostname, "renoxis.dev");
     assert.equal(back.protocol, "https:");
     assert.equal(back.port, "");
     assert.equal(back.searchParams.get("board"), "Cixy Studio");
   }
+});
+
+test("the renoxis.apixis.dev alias stays allowlisted as a return", () => {
+  const alias = allowlistedReturnUrl("https://renoxis.apixis.dev/dashboard");
+  const parsed = new URL(alias);
+  assert.equal(parsed.hostname, "renoxis.apixis.dev");
+  assert.equal(parsed.pathname, "/dashboard");
+
+  const { back } = returnTarget(walletEntryUrl("https://renoxis.apixis.dev/dashboard"));
+  assert.equal(back.hostname, "renoxis.apixis.dev");
+  assert.equal(back.pathname, "/dashboard");
 });

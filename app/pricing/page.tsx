@@ -44,7 +44,7 @@ export default async function PricingPage({
   const monthly = getMonthlyPrice();
   const later = getMonthlyPrice(PROMO_END);
   const begin = beginCharge();
-  const buyHref = walletBuyUrl(`${process.env.NEXT_PUBLIC_SITE_URL ?? "https://renoxis.apixis.dev"}/pricing`);
+  const buyHref = walletBuyUrl(`${process.env.NEXT_PUBLIC_SITE_URL ?? "https://renoxis.dev"}/pricing`);
 
   return (
     <div className="welcome-shell">

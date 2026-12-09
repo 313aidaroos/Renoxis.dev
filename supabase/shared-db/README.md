@@ -9,7 +9,7 @@
 To switch production (only after Awad's yes):
 1. Supabase > Wallet project > Settings > Data API > Exposed schemas: add `renoxis`.
 2. Vercel `renoxis`, Production: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` for the Wallet project, plus `SUPABASE_DB_SCHEMA=renoxis` and `NEXT_PUBLIC_SUPABASE_DB_SCHEMA=renoxis`.
-3. Wallet project > Auth > Redirect URLs: `https://renoxis.apixis.dev/**`.
+3. Wallet project > Auth > Redirect URLs: `https://renoxis.dev/**`.
 4. Merge, which redeploys.
 
 With the schema variables unset, the app stays on `public` exactly as before.

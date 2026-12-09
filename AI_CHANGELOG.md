@@ -117,3 +117,7 @@ Entry format:
 ## 2026-12-09 — Katara (Muse)
 - Changed: added `NOTES/STATUS-2026-12-09.md` — product status note from the 2026-12-09 full repo read: the launch verdict, the Dec 9 fix PRs (#66 privacy/docs truth-up, #67 companies lists), the card-rail activation steps, the branch inventory summary (54 branches, nothing deleted), and the six decisions waiting on Awad.
 - Why: Awad asked for the product state to live in this repo where the team works, not only in the assistant's memory. Notes only — no code, env, database, or deploy change.
+
+## 2026-12-09 — Muse (subagent)
+- Changed: added the Enterprise tier. `lib/renoxis/pricing.ts` gains a display-only `ENTERPRISE_PLAN` constant (name "Enterprise", audience "for brokerages and their teams", price label "Contact sales" — no fixed price, no Ixis amount, no SKU). `app/pricing/page.tsx` shows an Enterprise row in "What it costs" whose Contact sales action links to the existing `/support` route, plus one sentence in that section's copy. `NOTES/PRICING.md` records the tier on the locked sheet. `tests/pricing.test.ts` locks the tier as contact-sales only (no usd/ixis/sku fields).
+- Why: Awad's 2026-12-09 decision — brokerages that want Renoxis for their employees and agents get an Enterprise plan priced "Contact sales" (custom, no fixed price, no Stripe price). Display only: no billing logic, seat math, Stripe price, or price-matching code was touched.

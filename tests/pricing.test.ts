@@ -5,6 +5,7 @@ import { buyIxisUrl } from "../lib/apixis-wallet.ts";
 import {
   CARD_BILLING_COPY,
   CLOSED_DEAL_FEE_BPS,
+  ENTERPRISE_PLAN,
   IXIS_PER_USD,
   JOB_IXIS,
   LAUNCH_DATE,
@@ -66,6 +67,15 @@ test("job prices, peg, and closed-deal share stay on the lock", () => {
   assert.equal(JOB_IXIS.propertyLookup, 25);
   assert.equal(JOB_IXIS.trackContact, 0);
   assert.equal(CLOSED_DEAL_FEE_BPS, 500);
+});
+
+test("enterprise tier is contact-sales only, with no price, Ixis, or SKU", () => {
+  assert.equal(ENTERPRISE_PLAN.name, "Enterprise");
+  assert.equal(ENTERPRISE_PLAN.audience, "for brokerages and their teams");
+  assert.equal(ENTERPRISE_PLAN.priceLabel, "Contact sales");
+  assert.equal("usd" in ENTERPRISE_PLAN, false);
+  assert.equal("ixis" in ENTERPRISE_PLAN, false);
+  assert.equal("sku" in ENTERPRISE_PLAN, false);
 });
 
 test("insufficient Ixis buy link returns to the seat screen", () => {

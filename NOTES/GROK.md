@@ -289,3 +289,7 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 - What: two assertions in `tests/wallet.test.ts` now expect the default and fallback return host `renoxis.apixis.dev`. The buy-link test and the preview/localhost fallback test were still expecting `renoxis.dev`. App code was not changed. `renoxis.dev` stays an allowlisted return when that URL is passed in.
 - Why: Awad's rule is that sites use company.apixis.dev. `renoxis.apixis.dev` is the official host. Those two tests were already red on `main` after commit `1b5af55`.
 - Undo: put `renoxis.dev` back in those two hostname assertions.
+
+## 2026-12-09 — Bosco: free-AI env added in Vercel, PR merged
+- Added env names only (no values here): GEMINI_API_KEY, OPENROUTER_API_KEY, CLOUDFLARE_AI_API_TOKEN, CLOUDFLARE_AI_ACCOUNT_ID, on Vercel project renoxis, Production and Preview, as sensitive. The Cixy free-AI PR was then squash-merged on Awad's go (2026-12-09).
+- Undo: revert the merge commit and delete those 4 env vars from the Vercel project.

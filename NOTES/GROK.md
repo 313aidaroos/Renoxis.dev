@@ -300,3 +300,12 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 - Not done: no UI, env, Vercel, or database change. No merge. Awad approves the merge.
 - Who: Grok Bot (Renoxis Lead), for Awad.
 - Undo: revert this commit.
+
+## 2026-12-16 — Grok: shared Cixy correction 2026-12-16 (HUD mixed-status rule stayed, not in force)
+- What: `lib/renoxis/cixy-prompts.ts`. Both `CIXY_SYSTEM_PROMPT` and `CIXY_FREE_SYSTEM_PROMPT` replace the 2026-12-08/09 mixed-status wording ("scheduled for Dec 14, 2026, challenges are pending ... never say blocked, in force, or upheld") with the 2026-12-16 hub wording. The rule did not take effect because a federal court in Massachusetts stayed it nationwide. HUD says to keep following the existing rules for now. The case is ongoing and could change, including on appeal. For a specific household, check with the local PHA or housing provider. Never say it is in force, struck down or permanently blocked, and never make an eligibility call. The full prompt's heading now reads "HUD MIXED-STATUS FAMILIES RULE (shared Cixy brain 2026-12-16)" and keeps the hub's case facts (D. Mass., Massachusetts Union of Public Housing Tenants v. Turner; postponed 2026-12-11; not a final ruling).
+- Length: the new free-prompt line is longer, so `CIXY_FREE_SYSTEM_PROMPT` went over its 6,000-character test cap. Two lower-value bits were trimmed from the free prompt only: the Iowa provenance sentence "Statute text verified 2026-10-16." and the tone phrase "Honest to a fault." The cap was not raised. Free prompt is now 5,985 characters.
+- Origin: "Canonical origin" is https://renoxis.dev in both prompts on `main`. PR #71 changed it from renoxis.apixis.dev on Awad's Decision 1 (2026-12-09: renoxis.dev is the canonical host). This change leaves it as is. The Section 8 / HCV landlord block is still in the free prompt.
+- Tests: `tests/cixy-prompts.test.ts` now checks both prompts for the new stay wording and checks that the old "scheduled for Dec 14", "scheduled to take effect", "challenges are pending" and "blocked, in force, or upheld" wording is gone.
+- Not done: no UI, env, Vercel, or database change. No merge. Awad approves the merge.
+- Who: Grok Bot (Renoxis Lead), for Awad.
+- Undo: revert this commit.

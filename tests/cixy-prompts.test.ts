@@ -72,9 +72,9 @@ test("listing prompt stays factual and does not invent phrase bans", () => {
 test("Cixy quotes the launch price schedule, EHV window, wholesale dates, and the Wells Fargo investigation", () => {
   const prompt = CIXY_SYSTEM_PROMPT;
   assert.match(prompt, /\$50 \(5,000 Ixis\)/);
-  assert.match(prompt, /\$50\/month \(5,000 Ixis\) for the first month after public launch/);
-  assert.match(prompt, /\$100\/month \(10,000 Ixis\) from 2027-02-01/);
-  assert.match(prompt, /Public launch is 2027-01-01/);
+  assert.match(prompt, /\$50\/month \(5,000 Ixis\) from public launch through 2027-09-30/);
+  assert.match(prompt, /\$100\/month \(10,000 Ixis\) from 2027-10-01/);
+  assert.match(prompt, /Public launch is 2027-04-01/);
   assert.match(prompt, /early beta/i);
   assert.match(prompt, /Stripe Checkout/);
   assert.doesNotMatch(prompt, /coming soon/i);
@@ -131,7 +131,7 @@ test("free models get the same persona and prices in a shorter prompt", () => {
   assert.match(prompt, /Estimate/);
   assert.match(prompt, /Verify/);
   assert.match(prompt, /\$50 \(5,000 Ixis\)/);
-  assert.match(prompt, /\$100\/month \(10,000 Ixis\) from 2027-02-01/);
+  assert.match(prompt, /\$100\/month \(10,000 Ixis\) from 2027-10-01/);
   assert.match(prompt, /It closed 2026-10-15 11:59:59 PM ET/);
   assert.match(prompt, /Iowa Code §543B\.6A/);
   assert.match(prompt, /office Wallet/);

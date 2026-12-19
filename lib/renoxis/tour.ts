@@ -1,4 +1,4 @@
-import { IXIS_PER_USD, JOB_IXIS, PROMO_END, START_FEE, formatIxis, getMonthlyPrice } from "./pricing.ts";
+import { IXIS_PER_USD, JOB_IXIS, PROMO_END, PROMO_THROUGH_LABEL, START_FEE, formatIxis, getMonthlyPrice } from "./pricing.ts";
 
 export type TourStop = { id: string; title: string; board: string; group: string; explanation: string; example: string; question: string; choices: [string, string]; replies: [string, string] };
 export const tourStops: TourStop[] = [
@@ -41,7 +41,7 @@ function withLivePrices(stop: TourStop): TourStop {
   }
   if (stop.id === "connections") {
     const month = monthly.phase === "promo"
-      ? `a $${monthly.usd} monthly plan (${formatIxis(monthly.ixis)} Ixis) for the first month from launch, then $${later.usd}/month`
+      ? `a $${monthly.usd} monthly plan (${formatIxis(monthly.ixis)} Ixis) from launch through ${PROMO_THROUGH_LABEL}, then $${later.usd}/month`
       : `a $${monthly.usd} monthly plan (${formatIxis(monthly.ixis)} Ixis)`;
     return {
       ...stop,

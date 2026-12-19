@@ -5,8 +5,11 @@
  * Card checkout reads these amounts. Price ids stay in env.
  */
 
-/** Midnight Central time on 2027-01-01 (CST, UTC−6). Set by Awad on 2026-10-13. */
-export const LAUNCH_DATE = new Date("2027-01-01T06:00:00.000Z");
+/**
+ * Midnight Central time on 2027-04-01 (CDT, UTC−5). Awad moved the launch to Q2 2027 on
+ * 2026-12-19 (was 2027-01-01, set 2026-10-13). April 1 is a default start of Q2; change it here if he picks another day.
+ */
+export const LAUNCH_DATE = new Date("2027-04-01T05:00:00.000Z");
 
 export const IXIS_PER_USD = 100;
 
@@ -81,11 +84,22 @@ export function addOneUtcMonth(date: Date): Date {
   );
 }
 
-/** LAUNCH_DATE plus one calendar month. The monthly price switches here. */
-export const PROMO_END = addOneUtcMonth(LAUNCH_DATE);
+/**
+ * The $50 launch promo runs through September 30, 2027, the end of Q3 (Awad, 2026-12-19).
+ * PROMO_END is midnight Central on 2027-10-01 (CDT, UTC−5). The monthly price switches here.
+ */
+export const PROMO_END = new Date("2027-10-01T05:00:00.000Z");
+
+/** Last promo day in Central time, for copy ("September 30, 2027"). */
+export const PROMO_THROUGH_LABEL = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Chicago",
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+}).format(new Date(PROMO_END.getTime() - 1));
 
 /**
- * Launch rate until PROMO_END (2027-02-01 06:00 UTC, midnight Central),
+ * Launch rate until PROMO_END (2027-10-01 05:00 UTC, midnight Central),
  * including dates before LAUNCH_DATE. At PROMO_END the price is $100
  * and the standard SKU. The switch does not need a deploy.
  */

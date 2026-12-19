@@ -12,6 +12,7 @@ import {
   MONTHLY_PROMO_SKU,
   MONTHLY_STANDARD_SKU,
   PROMO_END,
+  PROMO_THROUGH_LABEL,
   START_FEE,
   addOneUtcMonth,
   getMonthlyPrice,
@@ -20,7 +21,7 @@ import {
 } from "../lib/renoxis/pricing.ts";
 
 test("promo boundary switches the monthly price and SKU", () => {
-  assert.equal(PROMO_END.getTime(), addOneUtcMonth(LAUNCH_DATE).getTime());
+  assert.ok(PROMO_END.getTime() > LAUNCH_DATE.getTime());
   const beforeLaunch = new Date(LAUNCH_DATE.getTime() - 1);
   const atLaunch = new Date(LAUNCH_DATE.getTime());
   const lastPromoMs = new Date(PROMO_END.getTime() - 1);
@@ -88,11 +89,12 @@ test("insufficient Ixis buy link returns to the seat screen", () => {
   assert.match(seatBuyReturnUrl("https://renoxis.dev/", "activate"), /billing=activate/);
 });
 
-test("launch is midnight Central on 2027-01-01 and $100 starts 2027-02-01", async () => {
-  assert.equal(LAUNCH_DATE.toISOString(), "2027-01-01T06:00:00.000Z");
-  assert.equal(PROMO_END.toISOString(), "2027-02-01T06:00:00.000Z");
-  assert.equal(getMonthlyPrice(new Date("2027-02-01T05:59:59.999Z")).usd, 50);
-  assert.equal(getMonthlyPrice(new Date("2027-02-01T06:00:00.000Z")).usd, 100);
+test("launch is midnight Central on 2027-04-01 and $100 starts 2027-10-01", async () => {
+  assert.equal(LAUNCH_DATE.toISOString(), "2027-04-01T05:00:00.000Z");
+  assert.equal(PROMO_END.toISOString(), "2027-10-01T05:00:00.000Z");
+  assert.equal(PROMO_THROUGH_LABEL, "September 30, 2027");
+  assert.equal(getMonthlyPrice(new Date("2027-10-01T04:59:59.999Z")).usd, 50);
+  assert.equal(getMonthlyPrice(new Date("2027-10-01T05:00:00.000Z")).usd, 100);
   assert.equal(MONTHLY_STANDARD_SKU, "renoxis.agent.monthly.10000");
   const source = await readFile(new URL("../lib/renoxis/pricing.ts", import.meta.url), "utf8");
   assert.doesNotMatch(source, /TODO\(Awad\): set the real launch/);

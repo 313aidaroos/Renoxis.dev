@@ -13,7 +13,7 @@
 ## Renoxis pricing
 - $50 one-time start fee (5,000 Ixis). Wallet SKU `renoxis.activate` (exists today).
 - Launch promo: $50/month (5,000 Ixis) for the first month from launch day, then $100/month (10,000 Ixis), renewing monthly.
-- Launch day is 2027-01-01 at midnight Central (`2027-01-01T06:00:00.000Z`). Awad set this on 2026-10-13.
+- Launch day is 2027-01-01 at midnight Central (`2027-01-01T06:00:00.000Z`). Awad set this on 2026-10-13. On 2026-12-19 Awad moved the launch to Q2 2027; this constant is unchanged until he picks the day.
 - The switch is automatic: `PROMO_END = LAUNCH_DATE + 1 calendar month` (`2027-02-01T06:00:00.000Z`), and `getMonthlyPrice(now)` picks the phase. Dates before launch still quote the launch rate. The $100/month price starts 2027-02-01.
 - Promo monthly SKU: `renoxis.agent.monthly` (exists today at 5,000 Ixis).
 - The 10,000 Ixis monthly SKU id is `renoxis.agent.monthly.10000`. Wallet Lead is publishing that id. Do not point it at `renoxis.agent.monthly`.

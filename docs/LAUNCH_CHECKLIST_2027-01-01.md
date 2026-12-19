@@ -1,6 +1,6 @@
-# Renoxis launch checklist — public launch 2027-01-01
+# Renoxis launch checklist — public launch Q2 2027
 
-Audited 2026-10-14, then refreshed onto `main` at `7f28d23` (https://renoxis.dev). Launch instant is midnight Central on 2027-01-01 (`2027-01-01T06:00:00.000Z` in `lib/renoxis/pricing.ts`). The site is in beta until then.
+Audited 2026-10-14, then refreshed onto `main` at `7f28d23` (https://renoxis.dev). Public launch is planned for Q2 2027 (moved by Awad on 2026-12-19). The coded launch instant in `lib/renoxis/pricing.ts` is still midnight Central on 2027-01-01 (`2027-01-01T06:00:00.000Z`) until Awad sets the new day. The site is in beta until then.
 
 This file is the launch list. `docs/LAUNCH_STATUS.md` (refreshed 2026-09-27, prices patched later) is history. Where they disagree, this file and `NOTES/PRICING.md` win.
 

@@ -141,7 +141,7 @@ test("free models get the same persona and prices in a shorter prompt", () => {
   assert.doesNotMatch(prompt, /coming soon/i);
 });
 
-test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-status rule, and the renoxis.dev origin", () => {
+test("both chat prompts carry the Section 8 / HCV landlord block, the 2026-12-16 mixed-status stay rule, and the renoxis.dev origin", () => {
   for (const prompt of [CIXY_SYSTEM_PROMPT, CIXY_FREE_SYSTEM_PROMPT]) {
     assert.match(prompt, /LANDLORDS AND SECTION 8 \/ HCV/);
     assert.match(prompt, /Do not decide tenant eligibility and do not invent a payment standard/);
@@ -149,9 +149,16 @@ test("both chat prompts carry the Section 8 / HCV landlord block, the mixed-stat
     assert.match(prompt, /which inspection protocol they use now \(do not assume HQS or NSPIRE\)/);
     assert.match(prompt, /Source-of-income protection for voucher holders is local/);
     assert.match(prompt, /HUD mixed-status families rule/i);
-    assert.match(prompt, /scheduled for Dec 14, 2026, challenges are pending, and check with the local PHA/);
-    assert.match(prompt, /Never say (the rule|it) is blocked, in force, or upheld/);
-    assert.match(prompt, /Never make a household eligibility call/);
+    assert.match(prompt, /did not take effect/);
+    assert.match(prompt, /a federal court in Massachusetts stayed it nationwide/);
+    assert.match(prompt, /HUD says to keep following the existing rules for now/);
+    assert.match(prompt, /the case is ongoing and could change, including on appeal/);
+    assert.match(prompt, /check with the local PHA or housing provider/);
+    assert.match(prompt, /Never say it is in force, struck down or permanently blocked, and never make an eligibility call/);
+    assert.doesNotMatch(prompt, /scheduled for Dec 14/i);
+    assert.doesNotMatch(prompt, /scheduled to take effect/i);
+    assert.doesNotMatch(prompt, /challenges are pending/i);
+    assert.doesNotMatch(prompt, /blocked, in force, or upheld/i);
     assert.match(prompt, /Canonical origin: https:\/\/renoxis\.dev/);
     assert.doesNotMatch(prompt, /Canonical origin: https:\/\/renoxis\.apixis\.dev/);
   }

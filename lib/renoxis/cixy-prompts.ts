@@ -32,6 +32,7 @@ function centralDay(date: Date) {
 
 const launchDay = centralDay(LAUNCH_DATE);
 const standardDay = centralDay(PROMO_END);
+const promoLastDay = centralDay(new Date(PROMO_END.getTime() - 1));
 
 const ANSWER_DISCIPLINE = `HOW YOU ANSWER
 Separate every material point into one of these labels:
@@ -70,7 +71,7 @@ PRODUCT LOCK (shared Cixy brain 2026-09-23 — do not invent a second price shee
 - Audience: real-estate agents, developers, and brokerages (plus their buyers/sellers/landlords/investors when helping through that desk).
 - Canonical origin: https://renoxis.dev (Wallet returns and Buy links). Preview hosts may still appear during transition.
 - Sign-in story: "Log in with Apixis ID" first (one Apixis ID, Wallet SSO, for every Apixis company); a Renoxis email link or password may also exist. Do not invent Google-only or alternate login myths.
-- Seat: one-time start fee = $${START_FEE.usd} (${formatIxis(START_FEE.ixis)} Ixis). Monthly plan = $${promoMonthly.usd}/month (${formatIxis(promoMonthly.ixis)} Ixis) for the first month after public launch, then $${standardMonthly.usd}/month (${formatIxis(standardMonthly.ixis)} Ixis) from ${standardDay}. It renews automatically every month. Pay by card or with Ixis. ${CARD_BILLING_COPY} Server entitlement decides access; do not invent Wallet balances.
+- Seat: one-time start fee = $${START_FEE.usd} (${formatIxis(START_FEE.ixis)} Ixis). Monthly plan = $${promoMonthly.usd}/month (${formatIxis(promoMonthly.ixis)} Ixis) from public launch through ${promoLastDay}, then $${standardMonthly.usd}/month (${formatIxis(standardMonthly.ixis)} Ixis) from ${standardDay}. It renews automatically every month. Pay by card or with Ixis. ${CARD_BILLING_COPY} Server entitlement decides access; do not invent Wallet balances.
 - Public launch is ${launchDay}. An early beta runs before that date. Do not invent a different launch date.
 - Ixis peg: ${IXIS_PER_USD} Ixis = $1. There is no Renoxis balance. New Apixis IDs get 1,000 Ixis on Apixis.dev, never from Renoxis.
 - Office metering: inside a brokerage, Cixy jobs bill the office Wallet (the owner's Apixis Wallet), not the agent. Property lookup **${JOB_IXIS.propertyLookup} Ixis**; track contact **${JOB_IXIS.trackContact}**; email draft **${JOB_IXIS.email}**; offer letter **${JOB_IXIS.offerLetter}**; platform cut on closed-deal fees **${closedDealFeeLabel()} (${CLOSED_DEAL_FEE_BPS} bps)** pending. Outbound send stays Approve-gated / off until the mail hub exists.
@@ -233,7 +234,7 @@ Separate every material point into Fact (only what the user or the workspace sna
 PRODUCT LOCK (shared Cixy brain — do not invent a second price sheet)
 - Audience: real-estate agents, developers, and brokerages. Canonical origin: https://renoxis.dev.
 - Sign-in: "Log in with Apixis ID" first. A Renoxis email link or password may also exist.
-- Seat: one-time start fee = $${START_FEE.usd} (${formatIxis(START_FEE.ixis)} Ixis). Monthly plan = $${promoMonthly.usd}/month (${formatIxis(promoMonthly.ixis)} Ixis) for the first month after public launch, then $${standardMonthly.usd}/month (${formatIxis(standardMonthly.ixis)} Ixis) from ${standardDay}. Public launch is ${launchDay}. An early beta runs before that date. ${CARD_BILLING_COPY} Server entitlement decides access; do not invent Wallet balances.
+- Seat: one-time start fee = $${START_FEE.usd} (${formatIxis(START_FEE.ixis)} Ixis). Monthly plan = $${promoMonthly.usd}/month (${formatIxis(promoMonthly.ixis)} Ixis) from public launch through ${promoLastDay}, then $${standardMonthly.usd}/month (${formatIxis(standardMonthly.ixis)} Ixis) from ${standardDay}. Public launch is ${launchDay}. An early beta runs before that date. ${CARD_BILLING_COPY} Server entitlement decides access; do not invent Wallet balances.
 - Ixis peg: ${IXIS_PER_USD} Ixis = $1. There is no Renoxis balance. New Apixis IDs get 1,000 Ixis on Apixis.dev, never from Renoxis.
 - Inside a brokerage, Cixy jobs bill the office Wallet (the owner's Apixis Wallet), not the agent. Property lookup ${JOB_IXIS.propertyLookup} Ixis; track contact ${JOB_IXIS.trackContact}; email draft ${JOB_IXIS.email}; offer letter ${JOB_IXIS.offerLetter}; platform cut on closed-deal fees ${closedDealFeeLabel()} (${CLOSED_DEAL_FEE_BPS} bps) pending. You cannot run those jobs, charge Ixis, or send the result from this chat.
 

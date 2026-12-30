@@ -12,9 +12,9 @@
 
 ## Renoxis pricing
 - $50 one-time start fee (5,000 Ixis). Wallet SKU `renoxis.activate` (exists today).
-- Launch promo: $50/month (5,000 Ixis) for the first month from launch day, then $100/month (10,000 Ixis), renewing monthly.
-- Launch day is 2027-01-01 at midnight Central (`2027-01-01T06:00:00.000Z`). Awad set this on 2026-10-13.
-- The switch is automatic: `PROMO_END = LAUNCH_DATE + 1 calendar month` (`2027-02-01T06:00:00.000Z`), and `getMonthlyPrice(now)` picks the phase. Dates before launch still quote the launch rate. The $100/month price starts 2027-02-01.
+- Launch promo: $50/month (5,000 Ixis) from launch day through 2027-09-30 (end of Q3, Awad 2026-12-19), then $100/month (10,000 Ixis), renewing monthly.
+- Launch day is 2027-04-01 at midnight Central (`2027-04-01T05:00:00.000Z`). Awad set 2027-01-01 on 2026-10-13 and moved the launch to Q2 2027 on 2026-12-19; April 1 is a default start of Q2 that he can change.
+- The switch is automatic: `PROMO_END` is midnight Central on 2027-10-01 (`2027-10-01T05:00:00.000Z`), so the promo covers all of 2027-09-30, and `getMonthlyPrice(now)` picks the phase. Dates before launch still quote the launch rate. The $100/month price starts 2027-10-01.
 - Promo monthly SKU: `renoxis.agent.monthly` (exists today at 5,000 Ixis).
 - The 10,000 Ixis monthly SKU id is `renoxis.agent.monthly.10000`. Wallet Lead is publishing that id. Do not point it at `renoxis.agent.monthly`.
 - Extra Cixy jobs: email 50 Ixis, offer letter 100 Ixis, property lookup free (0 Ixis — Awad, 2026-12-09; it saves typed facts only, no data source yet). Saving a contact is free.

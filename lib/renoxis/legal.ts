@@ -63,7 +63,7 @@ export function legalPriceParagraph(now = new Date()) {
   const standard = getMonthlyPrice(PROMO_END);
   const monthlySentence =
     monthly.phase === "promo"
-      ? `The monthly plan is $${standard.usd} a month (${formatIxis(standard.ixis)} Ixis). For the first month from launch, from ${central.format(LAUNCH_DATE)} until ${central.format(PROMO_END)}, the monthly plan is a $${monthly.usd} launch promo (${formatIxis(monthly.ixis)} Ixis). After that window the plan is $${standard.usd} a month.`
+      ? `The monthly plan is $${standard.usd} a month (${formatIxis(standard.ixis)} Ixis). From launch, from ${central.format(LAUNCH_DATE)} until ${central.format(PROMO_END)}, the monthly plan is a $${monthly.usd} launch promo (${formatIxis(monthly.ixis)} Ixis). After that window the plan is $${standard.usd} a month.`
       : `The monthly plan is $${monthly.usd} a month (${formatIxis(monthly.ixis)} Ixis).`;
   return [
     `The one-time start fee is $${START_FEE.usd} (${formatIxis(START_FEE.ixis)} Ixis).`,

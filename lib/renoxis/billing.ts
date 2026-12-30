@@ -12,6 +12,7 @@ import {
   MONTHLY_PROMO_SKU,
   MONTHLY_STANDARD_SKU,
   PROMO_END,
+  PROMO_THROUGH_LABEL,
   START_FEE,
   formatIxis,
   getMonthlyPrice,
@@ -116,7 +117,7 @@ export function monthlyPlanCopy(now = new Date()) {
   const renews = "It renews automatically every month.";
   if (price.phase === "promo") {
     const later = getMonthlyPrice(PROMO_END);
-    return `$${price.usd}/month (${formatIxis(price.ixis)} Ixis) for the first month from launch, then $${later.usd}/month (${formatIxis(later.ixis)} Ixis). ${renews}`;
+    return `$${price.usd}/month (${formatIxis(price.ixis)} Ixis) from launch through ${PROMO_THROUGH_LABEL}, then $${later.usd}/month (${formatIxis(later.ixis)} Ixis). ${renews}`;
   }
   return `$${price.usd}/month (${formatIxis(price.ixis)} Ixis). ${renews}`;
 }

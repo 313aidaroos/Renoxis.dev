@@ -45,8 +45,8 @@ test("legal prices keep the $50 start fee, the $100 month, and the launch promo"
   assert.match(during, /one-time start fee is \$50 \(5,000 Ixis\)/);
   assert.match(during, /\$100 a month \(10,000 Ixis\)/);
   assert.match(during, /\$50 launch promo \(5,000 Ixis\)/);
-  assert.match(during, /January 1, 2027/);
-  assert.match(during, /February 1, 2027/);
+  assert.match(during, /April 1, 2027/);
+  assert.match(during, /October 1, 2027/);
   assert.match(during, /pay by card or with Ixis/);
   assert.match(during, /100 Ixis = \$1/);
   assert.match(during, /email drafts are 50 Ixis/);

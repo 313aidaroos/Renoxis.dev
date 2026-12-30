@@ -309,3 +309,9 @@ Recorded by Grok (Developer Bot, notes and status sync at 12:25 AM CT on Oct 5).
 - Not done: no UI, env, Vercel, or database change. No merge. Awad approves the merge.
 - Who: Grok Bot (Renoxis Lead), for Awad.
 - Undo: revert this commit.
+
+## 2026-12-29 — Bosco: PR #75 conflict with main resolved, merge approved by Awad
+- What: Merged `main` (which includes PR #76, the Q2 2027 launch move) into the PR #75 branch `cixy-mixed-status-stay-2026-12-16`. The only conflict was in `AI_CHANGELOG.md`, where both sides added an entry at the end; both entries were kept (2026-12-16 HUD correction, then 2026-12-19 Q2 2027 move). `NOTES/GROK.md` merged cleanly and keeps both sides. `lib/renoxis/cixy-prompts.ts` and `tests/cixy-prompts.test.ts` merged cleanly and keep PR #76's Q2 2027 dates and PR #75's HUD mixed-status correction (stayed, not in force).
+- Why: Awad approved merging PR #75 on 2026-12-29, and GitHub reported it conflicting with main.
+- Who: Bosco Bot, for Awad.
+- Undo: revert the merge commit on this branch, or revert the squash commit on `main` after PR #75 lands. Text only; no code or settings changed by this note.
